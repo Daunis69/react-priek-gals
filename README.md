@@ -1,16 +1,35 @@
-# React + Vite
+# KEO rūpnīca — priekšgalsistēma (React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Publiska lapa, kas rāda KEO rūpnīcas produktus un ražošanas partijas.
+Dati tiek ielādēti no Laravel API (aizmugursistēma: https://github.com/Daunis69/laravel-paka-gals).
 
-Currently, two official plugins are available:
+> Skolas projekts, nav oficiāla KEO lapa.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Prasības
 
-## React Compiler
+- Node.js 20+
+- Palaista aizmugursistēma (`php artisan serve`, adrese http://localhost:8000)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Palaišana
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Lapa atvērsies http://localhost:5173
+
+`.env` datnē norādīta API adrese:
+
+```
+VITE_API_URL=http://localhost:8000/api
+```
+
+## Struktūra
+
+- `src/api.js` — funkcija `getData()`, kas ielādē datus no API
+- `src/App.jsx` — galvenā lapa: ielādē produktus un partijas, filtrs pēc statusa
+- `src/components/ProductCard.jsx` — viena produkta kartīte
+- `src/components/BatchTable.jsx` — partiju tabula
+- `src/App.css` — stili
