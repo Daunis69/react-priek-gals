@@ -3,7 +3,6 @@
 Publiska lapa, kas rāda KEO rūpnīcas produktus un ražošanas partijas.
 Dati tiek ielādēti no Laravel API (aizmugursistēma: https://github.com/Daunis69/laravel-paka-gals).
 
-> Skolas projekts, nav oficiāla KEO lapa.
 
 ## Prasības
 
