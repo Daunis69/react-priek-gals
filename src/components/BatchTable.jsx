@@ -1,31 +1,33 @@
 function BatchTable({ batches }) {
   return (
-    <table>
-      <thead>
-        <tr>
-          <th>Numurs</th>
-          <th>Produkts</th>
-          <th>Datums</th>
-          <th>Litri</th>
-          <th>Statuss</th>
-        </tr>
-      </thead>
-      <tbody>
-        {batches.map((batch) => (
-          <tr key={batch.id}>
-            <td>{batch.number}</td>
-            <td>{batch.product.name}</td>
-            <td>{batch.produced_at}</td>
-            <td>{batch.liters}</td>
-            <td>
-              <span className={'status ' + (batch.status === 'gatavs' ? 'done' : 'progress')}>
-                {batch.status}
-              </span>
-            </td>
+    <div className="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Numurs</th>
+            <th>Produkts</th>
+            <th>Datums</th>
+            <th>Litri</th>
+            <th>Statuss</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {batches.map((batch) => (
+            <tr key={batch.id}>
+              <td data-label="Numurs">{batch.number}</td>
+              <td data-label="Produkts">{batch.product.name}</td>
+              <td data-label="Datums">{batch.produced_at}</td>
+              <td data-label="Litri">{batch.liters}</td>
+              <td data-label="Statuss">
+                <span className={'status ' + (batch.status === 'gatavs' ? 'done' : 'progress')}>
+                  {batch.status}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 

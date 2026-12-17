@@ -54,7 +54,7 @@ function App() {
         <BatchTable batches={shownBatches} />
       </main>
 
-      <footer>Skolas projekts · nav oficiāla KEO lapa</footer>
+      <footer>Moduļa nosleguma darbs</footer>
     </>
   )
 }
